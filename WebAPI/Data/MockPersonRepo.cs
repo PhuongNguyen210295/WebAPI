@@ -1,30 +1,19 @@
-﻿
-using System.Collections.Generic;
-
 using WebAPI.Models;
 
 namespace WebAPI.Data
 {
-    // MockPersonRepo is a testing env
-
+    /// <summary>In-memory data for trying the API without a database.</summary>
     public class MockPersonRepo : IPersonRepo
     {
-        public IEnumerable<Person> GetAllPerson()
+        private static readonly List<Person> Persons = new()
         {
-            var persons = new List<Person>
-            {
-                // Get the data => save into List<Person> object
-                new Person { Id = 0, Firstname = "Phuong", Lastname = "Nguyen" },
-                new Person { Id = 1, Firstname = "Lam", Lastname = "Nguyen" },
-                new Person { Id = 2, Firstname = "Hieu", Lastname = "Nguyen" }
-            };
-            // Return the object for use
-            return persons;
-        }
+            new Person { Id = 1, Firstname = "Phuong", Lastname = "Nguyen" },
+            new Person { Id = 2, Firstname = "Lam", Lastname = "Nguyen" },
+            new Person { Id = 3, Firstname = "Hieu", Lastname = "Nguyen" }
+        };
 
-        public Person GetPersonById(int id)
-        {
-            return new Person { Id = 0, Firstname = "Phuong", Lastname = "Nguyen" };
-        }
+        public IEnumerable<Person> GetAllPersons() => Persons;
+
+        public Person GetPersonById(int id) => Persons.FirstOrDefault(p => p.Id == id);
     }
 }

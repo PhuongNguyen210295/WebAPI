@@ -1,8 +1,3 @@
-﻿using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using WebAPI.Models;
 
 namespace WebAPI.Data
@@ -15,15 +10,9 @@ namespace WebAPI.Data
         {
             _context = context;
         }
-        public IEnumerable<Person> GetAllPerson()
-        {
-            return _context.People.ToList();
-        }
 
-        public Person GetPersonById(int id)
-        {
-            return _context.People.FirstOrDefault(p => p.Id == id);
-        }
+        public IEnumerable<Person> GetAllPersons() => _context.People.ToList();
 
+        public Person GetPersonById(int id) => _context.People.FirstOrDefault(p => p.Id == id);
     }
 }

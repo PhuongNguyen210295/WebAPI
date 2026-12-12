@@ -1,18 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
 using WebAPI.Data;
 using WebAPI.Models;
 
 namespace WebAPI.Controllers
 {
-    // the route in the production env
     [Route("api/persons")]
-    // route only run if there is a controller running behind the scene
     [ApiController]
-    public class PersonsController : ControllerBase // inherite from
+    public class PersonsController : ControllerBase
     {
         private readonly IPersonRepo _repository;
 
@@ -20,22 +14,24 @@ namespace WebAPI.Controllers
         {
             _repository = repository;
         }
-        // Get the data from MockPersonRepo then save it into new object _repository => push into production env
-        //private readonly MockPersonRepo _repository = new MockPersonRepo();
-        // Get api/persons
+
+        // GET api/persons
         [HttpGet]
-        public ActionResult<IEnumerable<Person>> GetAllPerson()
+        public ActionResult<IEnumerable<Person>> GetAllPersons()
         {
-            var personItems = _repository.GetAllPerson();
-            return Ok(personItems);
+            return Ok(_repository.GetAllPersons());
         }
-        //Get api/persons/{id}
-        [HttpGet("{id}")]
+
+        // GET api/persons/5
+        [HttpGet("{id:int}")]
         public ActionResult<Person> GetPersonById(int id)
         {
-            var personItem = _repository.GetPersonById(id);
-            return Ok(personItem);
+            var person = _repository.GetPersonById(id);
+            if (person == null)
+            {
+                return NotFound();
+            }
+            return person;
         }
-}
-
+    }
 }
